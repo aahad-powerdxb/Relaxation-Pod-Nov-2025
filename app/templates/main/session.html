@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/session.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="session-container">
+
+        <div class="modes-container">
+
+            <div class="osc-send mode-button">        
+                
+                <p class="mode-btn-text"> 
+                    {% if current_language == 'arabic' and mode.arabic_mode_name %}
+                        {{ mode.arabic_mode_name }}
+                    {% else %}
+                        {{ mode.mode_name.upper() }}
+                    {% endif %}
+                </p>
+
+                <video autoplay loop muted>
+                    <source src="{{ url_for('static', filename='assets/movs/' + mode.slug + '.mov') }}" type="video/mp4">
+                    Your browser does not support the video tag or the WebM format.
+                </video>
+                
+            </div>
+
+        </div>
+            
+        <div class="back-btn-container">
+
+            <svg id="back-btn" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 150 150">
+                <!-- Generator: Adobe Illustrator 29.8.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 2)  -->
+                <rect class="st1" x="4.62" y="5.28" width="140" height="140" rx="70" ry="70"/>
+                <path class="st0" d="M80.49,57.24l-16.88,15.96c-1.17,1.17-1.16,3.07,0,4.24l16.88,15.88"/>
+            </svg>
+
+        </div>
+
+    </div>
+
+
+{% endblock %}
+
+{% block page_scripts %}
+    <script src="{{ url_for('static', filename='js/session.js') }}"></script>
+    <script>
+        if (typeof initSessionPage === 'function') {
+            initSessionPage();
+        }
+    </script>
+{% endblock %}

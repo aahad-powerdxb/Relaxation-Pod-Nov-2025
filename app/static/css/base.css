@@ -1,0 +1,140 @@
+@font-face {
+  font-family: "AbuDhabiBasis-Bold";
+  src: url("../assets/fonts/abudhabibasis-bold-webfont.woff") format("woff"),
+    url("../assets/fonts/abudhabibasis-bold-webfont.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "AbuDhabiBasis-Light";
+  src: url("../assets/fonts/abudhabibasis-light-webfont.woff") format("woff"),
+    url("../assets/fonts/abudhabibasis-light-webfont.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "AbuDhabiBasis-Regular";
+  src: url("../assets/fonts/abudhabibasis-regular-webfont.woff") format("woff"),
+    url("../assets/fonts/abudhabibasis-regular-webfont.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "AbuDhabiBasis-Medium";
+  src: url("../assets/fonts/abudhabibasis-medium-webfont.woff") format("woff"),
+    url("../assets/fonts/abudhabibasis-medium-webfont.woff2") format("woff2");
+}
+
+body {
+  font-family: "AbuDhabiBasis-Bold";
+  margin: 0;
+  overflow: hidden;
+}
+
+
+
+/* --- Background Animation Keyframes --- */
+@keyframes subtle-shift {
+    /* The animation shifts the entire 200% x 200% background */
+    0% {
+        /* Base position (relative to the 200% size) */
+        background-position: 10% 10%, 10% 10%;
+    }
+    50% {
+        /* 💥 CRITICAL CHANGE 2: Define TWO comma-separated positions */
+        
+        /* Layer 1 (Top Right): Move Left (more negative X) and Down (more positive Y) */
+        /* To move the Top-Right gradient toward the center: Shift its background position */
+        background-position: 50% 50%, 
+        
+        /* Layer 2 (Bottom Left): Move Right (more positive X) and Up (more negative Y) */
+        /* To move the Bottom-Left gradient toward the center: Shift its background position */
+                           50% 50%; 
+    }
+    100% {
+        /* Return to start position */
+        background-position: 10% 10%, 10% 10%;
+    }
+}
+
+body {
+    /* FONT & BASE STYLES */
+    margin: 0;
+    padding: 0;
+    
+    /* 1. Define the radial gradient background (Two layers separated by a comma) */
+    background-image: 
+        /* Top Right Blob: e4eed4 (rgba(228, 238, 212)) - LAYER 1 */
+        radial-gradient(at 100% 0%, rgba(133, 184, 38, 0.8), transparent 60%),
+        
+        /* Bottom Left Blob: b6c4c9 (rgba(182, 196, 201)) - LAYER 2 */
+        radial-gradient(at 0% 100%, rgba(26, 106, 115, 1), transparent 60%);
+
+    /* 2. Set the solid base color UNDERNEATH the gradients */
+    background-color: #ffffff;
+
+    /* 3. Apply necessary size and position */
+    background-size: 200% 200%;
+    background-position: 0% 0%, 0% 0%;
+    background-attachment: scroll;
+    
+    /* 💥 CRITICAL CHANGE: ACTIVATE THE ANIMATION */
+    animation: subtle-shift 4s ease-in-out infinite alternate;
+    /* 30s: Slow, subtle duration.
+        ease-in-out: Smooth acceleration and deceleration.
+        infinite: Loops forever.
+        alternate: Reverses direction every cycle (oscillates/breaths).
+    */
+}
+
+.container {
+    /* Styles for the central content container */
+    padding:24px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    border-radius:8px;
+    margin: 0;
+    max-width: initial;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- New Global Style (Add this to base.css) --- */
+
+/* The target for the content swap and fade */
+#page-content {
+    /* Set the default state to visible */
+    opacity: 1; 
+    
+    /* 💥 CRITICAL FIX: Define the duration of the opacity transition 💥 */
+    transition: opacity 1s ease-in-out; /* Match the 350ms duration */
+}
+
+.anchor-button {
+    text-decoration: none;
+    color: white;
+    background-color: #007BFF;
+    padding: 10px 20px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.anchor-button:hover {
+    background-color: #0056b3;
+}
+
+.anchor-button:active {
+    background-color: #004085;
+}
+
+/* RTL support for buttons */
+[dir="rtl"] .anchor-button {
+    font-family: "Arial", sans-serif;  /* Add your Arabic font here if needed */
+}
+
+.page-content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

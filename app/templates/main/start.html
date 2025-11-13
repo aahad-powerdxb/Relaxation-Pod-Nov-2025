@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/start.css') }}">
+{% endblock %}
+
+{% block content %}
+
+  <!-- <h1>
+    {{ title }}
+  </h1>
+
+  <p class="description">
+    {{ description }}
+  </p> -->
+  
+  <div class="start-btn-container">
+    <button id="start-btn-ar" class="start-button">ابدأ</button>
+    <button id="start-btn" class="start-button">START</button>
+    
+  </div>
+
+{% endblock %}
+
+{% block page_scripts %}
+  <script src="{{ url_for('static', filename='js/start.js') }}"></script>
+  <script>
+    if (typeof initStartPage === 'function') {
+      initStartPage();
+    }
+  </script>
+{% endblock %}

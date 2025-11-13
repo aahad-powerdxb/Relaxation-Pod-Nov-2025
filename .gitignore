@@ -1,0 +1,61 @@
+# -----------------------------------------------------------
+# GLOBAL IGNORABLES
+# -----------------------------------------------------------
+.DS_Store
+.vscode/
+.idea/
+*~
+*.log
+*.swp
+
+# -----------------------------------------------------------
+# PYTHON / FLASK IGNORABLES
+# -----------------------------------------------------------
+# Virtual Environment (Venv)
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Database and Session Files
+data.sqlite
+*.db
+instance/
+.flaskenv
+
+# Environment Variables (Sensitive configuration data)
+.env
+
+# Build/Deployment Files
+Procfile.bak
+gunicorn.conf.py
+*.pid
+
+# -----------------------------------------------------------
+# XCODE / SWIFT WRAPPER IGNORABLES
+# -----------------------------------------------------------
+# Xcode Project Files (Derived Data, User Settings)
+xcuserdata/
+DerivedData/
+*.xcuserstate
+
+# Build Products
+build/
+*.xcarchive
+*.ipa
+*.app
+*.dSYM
+tools
+
+# Provisioning Profiles/Certificates (Sensitive data)
+*.mobileprovision
+*.cer
+
+# -----------------------------------------------------------
+# LARGE ASSETS / COMPILED MEDIA
+# -----------------------------------------------------------
+# Compiled video files (your compressed/optimized files are large)
+*.mp4
+*.mov
+*.webm
+*.avi

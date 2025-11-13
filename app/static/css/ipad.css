@@ -1,0 +1,100 @@
+/* ipad.css
+   Styles to optimize layout for iPad mini (portrait) and kiosk/fullscreen web-app use.
+   - Uses safe-area insets for notches/home indicator
+   - Sets full-viewport layout and consistent scaling
+   - Provides portrait-specific rules and disables overscroll bounce in Safari where possible
+*/
+
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+}
+
+.kiosk-root {
+  min-height: 100vh;
+  min-width: 100vw;
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Take safe area into account on modern iPads with notch/home bar */
+.container {
+  box-sizing: border-box;
+  
+  /* REMOVE background: white; and box-shadow: none; */
+  /* The background is now handled by .kiosk-root */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  
+  /* CRITICAL CHANGE 2: Adjust padding to use the top safe area inset. 
+     The general 24px padding remains, but the content is offset from the top.
+     We rely on the top padding to move the content down, but the background is already there. 
+  */
+  padding: calc(24px + env(safe-area-inset-top)) 
+           calc(24px + env(safe-area-inset-right)) 
+           calc(24px + env(safe-area-inset-bottom)) 
+           calc(24px + env(safe-area-inset-left));
+  
+  /* ... rest of .container styles remain the same ... */
+  max-width: none;
+  width: 100vw;
+  margin: 0 auto; 
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Make sure main content stretches when needed */
+.container > * {
+  flex-shrink: 0;
+}
+
+/* Portrait specific tweaks */
+@media only screen and (orientation: portrait) {
+  html { font-size: 18px; }
+  .container { padding-top: calc(28px + env(safe-area-inset-top)); }
+}
+
+/* Larger text on landscape if desired */
+@media only screen and (orientation: landscape) {
+  html { font-size: 16px; }
+}
+
+/* Prevent overscroll 'bounce' in Safari webview when running as web-app */
+body, .kiosk-root, .container {
+  overscroll-behavior: none;
+}
+
+/* Touch and user-select control for kiosk */
+.kiosk-root * {
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+/* Buttons slightly larger for touch */
+.anchor-button {
+  padding: 14px 24px;
+  font-size: 18px;
+}
+
+/* Small helper: when running in standalone (home screen) remove focus outlines if desired */
+:root:is(body[display-mode="standalone"]) .anchor-button:focus {
+  outline: none;
+}
+
+/* When running as a Home Screen app in Safari, allow content to extend under status bar */
+.is-standalone .container {
+  padding-top: calc(env(safe-area-inset-top) + 8px); /* smaller top padding when standalone */
+}
+
+/* Optionally, allow a full-bleed header behind status bar */
+.is-standalone header.full-bleed {
+  margin-top: calc(-1 * env(safe-area-inset-top));
+  padding-top: calc(12px + env(safe-area-inset-top));
+}

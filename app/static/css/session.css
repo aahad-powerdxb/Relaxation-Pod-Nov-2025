@@ -1,0 +1,114 @@
+.session-container {
+    position: relative;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.modes-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Ensure the button has a fixed size to display the background */
+.mode-button {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Example dimensions - adjust as needed for your design */
+    width: 500px; 
+    height: 500px; 
+
+}
+/* Ensure the button has a fixed size to display the background */
+.mode-button video {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+
+    /* Example dimensions - adjust as needed for your design */
+    width: 500px;
+    height: 500px;
+    
+    /* Center the background image */
+    background-position: center;
+    
+    /* Ensure the image covers the entire button area */
+    background-size: cover; 
+    
+    /* Prevent the image from tiling */
+    background-repeat: no-repeat;
+    
+    /* Add some styling so text is legible over the image */
+    border: none;
+    /* padding: 10px; */
+
+    border-radius: 100%;
+    background-color: transparent;
+}
+
+.mode-btn-text {
+    z-index: 30;
+
+    color: #ffffff;
+    font-family: "AbuDhabiBasis-Bold";
+    font-size: 2.7rem;
+}
+
+.back-btn-container{
+    position: absolute;
+    bottom: 5%;
+    right: 5%;
+
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+#back-btn{
+    width: 5rem;
+    height: 5rem;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* --- SVG Base Styles --- */
+
+/* Base style for both paths (Default Stroke/Fill/Transition) */
+.st0, .st1 {
+    fill: none;
+    stroke: #006d79; /* Base Teal Stroke */
+    transition: fill 0.2s, stroke 0.2s; /* Apply transition to both states */
+}
+
+.st0 {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 4px; /* Thicker arrow line */
+    fill: none;
+}
+
+.st1 {
+    opacity: .5;
+    stroke-miterlimit: 10;
+    stroke-width: 2px; /* Thinner circle line */
+}
+
+/* ---------------------------------------------------- */
+/* 🚀 PURE CSS HOVER EFFECT (Targeting #back-btn:hover) 🚀 */
+/* ---------------------------------------------------- */
+
+/* Arrow (st0) Hover State: Change Fill to Teal, Stroke to White */
+#back-btn:hover .st0 {
+    stroke: #ffffff; /* Arrow stroke becomes White */
+}
+
+/* Circle (st1) Hover State: Change Fill to Teal, Stroke to White */
+#back-btn:hover .st1 {
+    fill: #006d79;   /* Circle fill becomes Teal */
+}
